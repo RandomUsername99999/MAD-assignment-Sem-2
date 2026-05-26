@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:useful_app/pages/login.dart';
+import 'package:useful_app/themes/themes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,13 +12,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Timetable X Calendar',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        textSelectionTheme: const TextSelectionThemeData(
-          selectionColor: Colors.black87,
-        ),
-      ),
+      theme: AppThemes.lightTheme,
       home: LoginPage(),
+      routes: {
+        '/': (context) =>
+            LoginPage(), //The default is usually loading page not sure for now
+      },
     );
   }
 }
