@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:useful_app/pages/login.dart';
-import 'package:useful_app/themes/themes.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:useful_app/presentation/navigation/routes_generator.dart';
+import 'package:useful_app/presentation/themes/themes.dart';
 
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -12,16 +14,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Timetable X Calendar',
-      theme: AppThemes.lightTheme,
-      home: LoginPage(),
-      routes: {
-        '/': (context) =>
-            LoginPage(), //The default is usually loading page not sure for now
-      },
+      theme: AppThemes.darkTheme,
+      initialRoute: '/',
+      onGenerateRoute: RoutesGenerator.generateRoute,
     );
   }
 }
-
-//Check if logged in
-//If logged in show home page
-//Else show login/register page

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:useful_app/themes/gradient_theme_extension.dart';
+import 'package:useful_app/presentation/themes/gradient_theme_extension.dart';
 
 class AppThemes {
   //Light Theme
   static final lightTheme = ThemeData(
     brightness: Brightness.light,
     colorScheme: const ColorScheme.light(
-      primary: Colors.white,
+      primary: Color.fromARGB(255, 207, 207, 207),
       secondary: Colors.black,
     ),
-    textTheme: const TextTheme(bodyLarge: TextStyle(color: Colors.black)),
+    textTheme: const TextTheme(bodyLarge: TextStyle(color: Colors.deepPurple)),
     textSelectionTheme: const TextSelectionThemeData(
-      selectionColor: Colors.white,
+      selectionColor: Colors.white38,
     ),
     extensions: const [
       AppGradientTheme(
@@ -24,7 +24,9 @@ class AppThemes {
             Color.fromARGB(255, 96, 105, 115),
           ],
         ),
-        cardGradient: LinearGradient(colors: [Colors.cyanAccent, Colors.cyan]),
+        cardGradient: LinearGradient(
+          colors: [Colors.cyan, Colors.cyanAccent, Colors.cyan],
+        ),
         cardOutlineColor: Colors.black,
       ),
     ],
