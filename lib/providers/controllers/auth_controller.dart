@@ -20,7 +20,14 @@ class AuthController extends _$AuthController {
     final token = await _storageService.getToken();
     if (token != null) {
       final cachedProfile = await _storageService.getProfile();
-      return cachedProfile ?? {'name': 'User', 'email': ''};
+      if (cachedProfile != null) {
+        return {
+          'token': token,
+          'name': cachedProfile['name'] ?? 'User',
+          'email': cachedProfile['email'] ?? '',
+        };
+      }
+      return {'token': token, 'name': 'User', 'email': ''};
     }
     return null;
   }
@@ -33,7 +40,10 @@ class AuthController extends _$AuthController {
         password,
       );
 
-      await _storageService.saveToken(userData['token']);
+      // Force a fallback empty string if the token is null
+      final String token = userData['token'] as String? ?? '';
+      await _storageService.saveToken(token);
+
       if (userData['refresh_token'] != null) {
         await _storageService.saveRefreshToken(userData['refresh_token']);
       }
@@ -44,8 +54,11 @@ class AuthController extends _$AuthController {
 
       await _storageService.saveProfile(userName, userEmail);
 
-      final profile = {'name': userName, 'email': userEmail};
-      state = AsyncValue.data(profile);
+      state = AsyncValue.data({
+        'token': token,
+        'name': userName,
+        'email': userEmail,
+      });
     } catch (error) {
       state = const AsyncValue.data(null);
       rethrow;
@@ -67,7 +80,10 @@ class AuthController extends _$AuthController {
         confirmPassword,
       );
 
-      await _storageService.saveToken(userData['token']);
+      // Force a fallback empty string if the token is null
+      final String token = userData['token'] as String? ?? '';
+      await _storageService.saveToken(token);
+
       if (userData['refresh_token'] != null) {
         await _storageService.saveRefreshToken(userData['refresh_token']);
       }
@@ -78,8 +94,11 @@ class AuthController extends _$AuthController {
 
       await _storageService.saveProfile(userName, userEmail);
 
-      final profile = {'name': userName, 'email': userEmail};
-      state = AsyncValue.data(profile);
+      state = AsyncValue.data({
+        'token': token,
+        'name': userName,
+        'email': userEmail,
+      });
     } catch (error) {
       state = const AsyncValue.data(null);
       rethrow;

@@ -1,31 +1,24 @@
+// File: lib/presentation/screens/main_layout/main_layout.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:useful_app/presentation/screens/main_layout/widgets/navigation_bar.dart'; // Ensure this points to MainNavigationBar
+import 'package:useful_app/presentation/screens/main_layout/widgets/navigation_bar.dart';
 import 'package:useful_app/presentation/themes/gradient_theme_extension.dart';
 import 'package:useful_app/providers/controllers/theme_controller.dart';
+// Import your auth controller here
+import 'package:useful_app/providers/controllers/auth_controller.dart';
 
-// Changed to ConsumerStatefulWidget to handle Riverpod + tab state cleanly
-class MyHomeScreen extends ConsumerStatefulWidget {
-  const MyHomeScreen({super.key});
+class MainLayout extends ConsumerWidget {
+  final Widget child;
+  final int currentIndex;
 
-  @override
-  ConsumerState<MyHomeScreen> createState() => _MyHomeScreenState();
-}
-
-class _MyHomeScreenState extends ConsumerState<MyHomeScreen> {
-  int _currentIndex = 0;
-
-  final List<Widget> _pages = [
-    const Center(child: Text('Home / Calendar Page')),
-    const Center(child: Text('Timetable Page')),
-    const Center(child: Text('Friends / Chat Page')),
-    const Center(child: Text('Bookings / Organization Page')),
-    const Center(child: Text('Profile Page')),
-  ];
+  const MainLayout({
+    super.key,
+    required this.child,
+    required this.currentIndex,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    // Watch your theme state for the dynamic light/dark toggle action
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeState = ref.watch(themeControllerProvider);
 
     final isCurrentlyDark =
@@ -33,11 +26,17 @@ class _MyHomeScreenState extends ConsumerState<MyHomeScreen> {
         (themeState.themeMode == ThemeMode.system &&
             MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
+    final List<String> routes = [
+      '/home',
+      '/timetable',
+      '/friend',
+      '/organization',
+      '/profile',
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Calendar X Timetable'),
-
-        // Adds your theme extension gradient to the appbar background
         flexibleSpace: Container(
           decoration: BoxDecoration(
             gradient:
@@ -47,33 +46,44 @@ class _MyHomeScreenState extends ConsumerState<MyHomeScreen> {
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
-
-        // Adds the thick black framing outline beneath the AppBar
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(4.0),
           child: Container(color: Colors.black, height: 4.0),
         ),
-
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
             ),
-            onSelected: (value) {
-              if (value == 'theme') {
+            onSelected: (value) async {
+              if (value == 'settings') {
+                // Navigates to settings on top of the layout stack
+                Navigator.pushNamed(context, '/settings');
+              } else if (value == 'theme') {
                 final nextSetting = isCurrentlyDark
                     ? ThemeSetting.light
                     : ThemeSetting.dark;
                 ref
                     .read(themeControllerProvider.notifier)
                     .updateThemeSetting(nextSetting);
+              } else if (value == 'logout') {
+                // Triggers your Riverpod auth controller to sign out
+                // Assuming your notifier has a logout/signOut method:
+                await ref.read(authControllerProvider.notifier).logout();
+
+                if (context.mounted) {
+                  // Resets route stack back to the AuthGate loop
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/',
+                    (route) => false,
+                  );
+                }
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(value: 'settings', child: Text('Settings')),
-              const PopupMenuDivider(),
-              const PopupMenuItem(value: 'widgets', child: Text('Widgets')),
+              const PopupMenuItem(value: 'settings', child: Text("Settings")),
               const PopupMenuDivider(),
               PopupMenuItem(
                 value: 'theme',
@@ -89,11 +99,22 @@ class _MyHomeScreenState extends ConsumerState<MyHomeScreen> {
                   ],
                 ),
               ),
+              const PopupMenuDivider(),
+              // Added Logout option directly to the AppBar actions menu
+              const PopupMenuItem(
+                value: 'logout',
+                child: Row(
+                  children: [
+                    Icon(Icons.logout, color: Colors.red, size: 20),
+                    SizedBox(width: 8),
+                    Text("Logout", style: TextStyle(color: Colors.red)),
+                  ],
+                ),
+              ),
             ],
           ),
         ],
       ),
-
       body: SizedBox.expand(
         child: Container(
           decoration: BoxDecoration(
@@ -101,18 +122,16 @@ class _MyHomeScreenState extends ConsumerState<MyHomeScreen> {
                 Theme.of(context).extension<AppGradientTheme>()?.bgGradient ??
                 const LinearGradient(colors: [Colors.blue, Colors.purple]),
           ),
-          child: _pages[_currentIndex],
+          child: child,
         ),
       ),
-
-      // Cleaned up! We pass state to MainNavigationBar, which handles icons and layout math internally
       bottomNavigationBar: SafeArea(
         child: MainNavigationBar(
-          currentIndex: _currentIndex,
+          currentIndex: currentIndex,
           onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
+            if (index != currentIndex) {
+              Navigator.pushReplacementNamed(context, routes[index]);
+            }
           },
         ),
       ),

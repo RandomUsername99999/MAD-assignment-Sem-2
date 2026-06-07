@@ -6,7 +6,7 @@ part of 'theme_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$themeControllerHash() => r'4b9a8a6085239f842ea07e3156387046efab858f';
+String _$themeControllerHash() => r'78d678fcf5fdd7995de2c28f8b65205e60c761e0';
 
 /// See also [ThemeController].
 @ProviderFor(ThemeController)

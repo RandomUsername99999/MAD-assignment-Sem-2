@@ -1,8 +1,8 @@
-// presentation/auth_gate.dart
+// File: lib/presentation/auth_gate.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:useful_app/presentation/screens/auth/login_screen.dart';
-import 'package:useful_app/presentation/screens/home/home_screen.dart';
+import 'package:useful_app/presentation/screens/calendar/calendar_screen.dart'; // Point to your primary screen
 import 'package:useful_app/providers/controllers/auth_controller.dart';
 
 class AuthGate extends ConsumerWidget {
@@ -10,24 +10,20 @@ class AuthGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Listen to the auth state
     final authState = ref.watch(authControllerProvider);
 
     return authState.when(
       data: (profile) {
         if (profile != null) {
-          return const MyHomeScreen(); //Logged in!
+          // Changed from MyHomeScreen() to your initial layout container screen
+          return const CalendarScreen();
         }
-        return const LoginScreen(); //Not logged in
+        return const LoginScreen();
       },
       loading: () {
-        // 💡 If the provider already holds data or null (e.g. we are sitting on the login screen),
-        // keep showing the LoginScreen so the button's local spinner can do its job.
         if (authState.hasValue) {
           return const LoginScreen();
         }
-
-        // App is booting fresh and checking tokens for the first time
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
       },
       error: (error, stackTrace) =>

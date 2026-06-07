@@ -41,6 +41,12 @@ dependencies:
   light: ^5.0.0
   flutter_riverpod: ^2.5.1
   riverpod_annotation: ^2.3.5
+  drift: ^2.28.2
+  drift_flutter: ^0.2.7
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  table_calendar: ^3.2.0
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:
@@ -53,7 +59,8 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
   riverpod_generator: ^2.4.0
-  build_runner: ^2.4.8
+  build_runner: ^2.5.4
+  drift_dev: ^2.28.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

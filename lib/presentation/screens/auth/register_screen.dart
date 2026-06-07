@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:haptic_kit/haptic_kit.dart'; // 💡 Added for haptic feedback
+import 'package:haptic_kit/haptic_kit.dart';
 import 'package:useful_app/presentation/screens/auth/widgets/auth_card.dart';
 import 'package:useful_app/presentation/screens/auth/widgets/auth_confirm.dart';
 import 'package:useful_app/presentation/screens/auth/widgets/auth_input.dart';
@@ -53,14 +53,13 @@ class _Inputs extends ConsumerStatefulWidget {
 }
 
 class _ButtonsState extends ConsumerState<_Inputs> {
-  final _nameController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
   void _triggerFailureFeedback(BuildContext context, String message) async {
     try {
-      // 📳 Direct, strict API call for haptic_kit to fire an alert pattern
       await Haptics.notification(HapticNotificationStyle.error);
     } catch (e) {
       debugPrint("⚠️ Haptic Kit Error: $e");
@@ -70,7 +69,7 @@ class _ButtonsState extends ConsumerState<_Inputs> {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(message, style: TextStyle(color: Colors.white)),
+          content: Text(message, style: const TextStyle(color: Colors.white)),
           backgroundColor: Colors.redAccent,
           behavior: SnackBarBehavior.floating,
         ),
@@ -80,7 +79,7 @@ class _ButtonsState extends ConsumerState<_Inputs> {
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
@@ -103,16 +102,18 @@ class _ButtonsState extends ConsumerState<_Inputs> {
               child: Column(
                 children: [
                   AuthInput(
-                    text: "name",
+                    text: "username",
                     icon: Icons.account_box_outlined,
-                    controller: _nameController, // 💡 FIXED: Added parameter
+                    controller: _usernameController,
+                    // Note: If you renamed the controller argument inside the AuthInput widget
+                    // from 'name' to 'username', make sure to update its property name here too.
                   ),
                   const SizedBox(height: 16),
 
                   AuthInput(
                     text: "email",
                     icon: Icons.email,
-                    controller: _emailController, // 💡 FIXED: Added parameter
+                    controller: _emailController,
                   ),
                   const SizedBox(height: 16),
 
@@ -120,8 +121,7 @@ class _ButtonsState extends ConsumerState<_Inputs> {
                     text: "password",
                     icon: Icons.lock,
                     isPassword: true,
-                    controller:
-                        _passwordController, // 💡 FIXED: Added parameter
+                    controller: _passwordController,
                   ),
                   const SizedBox(height: 16),
 
@@ -129,8 +129,7 @@ class _ButtonsState extends ConsumerState<_Inputs> {
                     text: "password_confirmation",
                     icon: Icons.lock,
                     isPassword: true,
-                    controller:
-                        _confirmPasswordController, // 💡 FIXED: Added parameter
+                    controller: _confirmPasswordController,
                   ),
                   const SizedBox(height: 20),
                 ],
@@ -142,18 +141,17 @@ class _ButtonsState extends ConsumerState<_Inputs> {
             text: "Register",
             isLoading: isProcessing,
             onTap: isProcessing
-                ? () {} // Block tap if already processing
+                ? () {}
                 : () async {
                     debugPrint("Register button clicked!");
 
-                    final name = _nameController.text.trim();
+                    final username = _usernameController.text.trim();
                     final email = _emailController.text.trim();
                     final password = _passwordController.text.trim();
                     final confirmPassword = _confirmPasswordController.text
                         .trim();
 
-                    // Scenario 1: Client side empty input check
-                    if (name.isEmpty ||
+                    if (username.isEmpty ||
                         email.isEmpty ||
                         password.isEmpty ||
                         confirmPassword.isEmpty) {
@@ -164,7 +162,6 @@ class _ButtonsState extends ConsumerState<_Inputs> {
                       return;
                     }
 
-                    // Client side passwords match validation logic checking
                     if (password != confirmPassword) {
                       _triggerFailureFeedback(
                         context,
@@ -174,14 +171,10 @@ class _ButtonsState extends ConsumerState<_Inputs> {
                     }
 
                     try {
-                      // 1. Fire your async backend registration method
                       await ref
                           .read(authControllerProvider.notifier)
-                          .register(name, email, password, confirmPassword);
+                          .register(username, email, password, confirmPassword);
 
-                      // 🚀 2. MANUAL REDIRECT ROUTE OVERRIDE:
-                      // Once the endpoint saves the user and issues a token without errors,
-                      // push them past the screen cards directly into the dashboard view!
                       if (context.mounted) {
                         Navigator.of(context).pushReplacementNamed('/home');
                       }
@@ -192,7 +185,6 @@ class _ButtonsState extends ConsumerState<_Inputs> {
                           "",
                         );
 
-                        // Scenario 2 & 3: Handles server down or error messages parsed from Jetstream backend
                         _triggerFailureFeedback(context, cleanMessage);
                       }
                     }
