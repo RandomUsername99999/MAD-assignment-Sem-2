@@ -8,6 +8,7 @@ import 'package:useful_app/presentation/screens/auth/widgets/auth_navigate.dart'
 import 'package:useful_app/presentation/screens/auth/widgets/auth_title.dart';
 import 'package:useful_app/presentation/themes/gradient_theme_extension.dart';
 import 'package:useful_app/providers/controllers/auth_controller.dart';
+import 'package:useful_app/main.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -25,7 +26,6 @@ class LoginScreen extends StatelessWidget {
             children: [
               AuthNavigate(
                 onClick: () {
-                  // 💡 FIX 1: Replace route stack instead of nesting it over AuthGate
                   Navigator.of(context).pushReplacementNamed('/register');
                 },
                 text: "Go To Registration Page",
@@ -56,27 +56,24 @@ class _Inputs extends ConsumerStatefulWidget {
 class _ButtonsState extends ConsumerState<_Inputs> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-
-  // 💡 FIX 2: Create a local state variable to control button processing state smoothly
   bool _isLocalLoading = false;
 
-  void _triggerFailureFeedback(BuildContext context, String message) async {
+  // 💡 Updated to use the global key safely
+  void _triggerFailureFeedback(String message) async {
     try {
       await Haptics.notification(HapticNotificationStyle.error);
     } catch (e) {
-      debugPrint("⚠️ Haptic Kit Error: $e");
+      debugPrint("Haptic Kit Error: $e");
     }
 
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message, style: TextStyle(color: Colors.white)),
-          backgroundColor: Colors.redAccent,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+    scaffoldMessengerKey.currentState?.hideCurrentSnackBar();
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(message, style: const TextStyle(color: Colors.white)),
+        backgroundColor: Colors.redAccent,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -88,7 +85,6 @@ class _ButtonsState extends ConsumerState<_Inputs> {
 
   @override
   Widget build(BuildContext context) {
-    // 💡 FIX 3: Route your existing variable flag to read from the local state
     final isProcessing = _isLocalLoading;
 
     return SizedBox(
@@ -120,19 +116,14 @@ class _ButtonsState extends ConsumerState<_Inputs> {
             text: "Login",
             isLoading: isProcessing,
             onTap: isProcessing
-                ? () {} // Block tap if already processing
+                ? () {}
                 : () async {
                     debugPrint("Login button clicked!");
                     final email = _emailController.text.trim();
                     final password = _passwordController.text.trim();
 
-                    debugPrint(
-                      "Fields Content -> Email: '$email', Password: '$password'",
-                    );
-
                     if (email.isEmpty || password.isEmpty) {
                       _triggerFailureFeedback(
-                        context,
                         "Please enter both username and password.",
                       );
                       return;
@@ -147,21 +138,21 @@ class _ButtonsState extends ConsumerState<_Inputs> {
                           .read(authControllerProvider.notifier)
                           .login(email, password);
                     } catch (err) {
-                      if (context.mounted) {
+                      if (mounted) {
                         setState(() {
                           _isLocalLoading = false;
                         });
-
-                        String cleanMessage = err.toString();
-                        if (cleanMessage.contains('Exception:')) {
-                          cleanMessage = cleanMessage
-                              .split('Exception:')
-                              .last
-                              .trim();
-                        }
-
-                        _triggerFailureFeedback(context, cleanMessage);
                       }
+
+                      String cleanMessage = err.toString();
+                      if (cleanMessage.contains('Exception:')) {
+                        cleanMessage = cleanMessage
+                            .split('Exception:')
+                            .last
+                            .trim();
+                      }
+
+                      _triggerFailureFeedback(cleanMessage);
                     }
                   },
           ),

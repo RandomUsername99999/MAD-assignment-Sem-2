@@ -16,7 +16,7 @@ class RoutesGenerator {
       case '/register':
         return MaterialPageRoute(builder: (_) => RegisterScreen());
       case '/home':
-        return MaterialPageRoute(builder: (_) => HomeScreen());
+        return MaterialPageRoute(builder: (_) => MyHomeScreen());
       default:
         return _errorRoute();
     }

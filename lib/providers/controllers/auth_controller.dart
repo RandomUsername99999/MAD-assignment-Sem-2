@@ -33,27 +33,21 @@ class AuthController extends _$AuthController {
         password,
       );
 
-      // Save Auth Token
       await _storageService.saveToken(userData['token']);
       if (userData['refresh_token'] != null) {
         await _storageService.saveRefreshToken(userData['refresh_token']);
       }
 
-      // 💡 FIX: Safely parse the nested 'user' map object
       final userMap = userData['user'] as Map<String, dynamic>? ?? {};
       final String userName = userMap['name'] ?? 'User';
       final String userEmail = userMap['email'] ?? '';
 
-      // Save profile info to local storage
       await _storageService.saveProfile(userName, userEmail);
 
-      // Update state with the clean profile map
       final profile = {'name': userName, 'email': userEmail};
       state = AsyncValue.data(profile);
-    } catch (error, stackTrace) {
-      // Reset state to data(null) so the UI layout stays intact
+    } catch (error) {
       state = const AsyncValue.data(null);
-      // Throw the error forward to the UI's local try/catch block
       rethrow;
     }
   }
@@ -73,25 +67,20 @@ class AuthController extends _$AuthController {
         confirmPassword,
       );
 
-      // Save Auth Token
       await _storageService.saveToken(userData['token']);
       if (userData['refresh_token'] != null) {
         await _storageService.saveRefreshToken(userData['refresh_token']);
       }
 
-      // 💡 FIX: Safely parse the nested 'user' map object here too
       final userMap = userData['user'] as Map<String, dynamic>? ?? {};
       final String userName = userMap['name'] ?? 'User';
       final String userEmail = userMap['email'] ?? '';
 
-      // Save profile info to local storage
       await _storageService.saveProfile(userName, userEmail);
 
-      // Update state with the clean profile map
       final profile = {'name': userName, 'email': userEmail};
       state = AsyncValue.data(profile);
-    } catch (error, stackTrace) {
-      // Reset state to data(null) and rethrow for registration errors too
+    } catch (error) {
       state = const AsyncValue.data(null);
       rethrow;
     }

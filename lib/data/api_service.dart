@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 class ApiService {
   // 💡 Remember: Change '127.0.0.1' to your computer's local IP (e.g. 192.168.1.X) if running on Wi-Fi!
-  final String _baseUrl = "http://10.177.121.161:8000/api/v1";
+  final String _baseUrl = "http://10.177.121.216:8000/api/v1";
 
   // central header configuration
   Map<String, String> _headers({String? token}) {
