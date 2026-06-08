@@ -40,7 +40,7 @@ final storageServiceProvider = AutoDisposeProvider<StorageService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef StorageServiceRef = AutoDisposeProviderRef<StorageService>;
-String _$localDatabaseHash() => r'967aec6eb9969bddddd836428534a9463ebdd065';
+String _$localDatabaseHash() => r'b63d01b737c91a405673856b88b17917acb13911';
 
 /// See also [localDatabase].
 @ProviderFor(localDatabase)
@@ -57,22 +57,24 @@ final localDatabaseProvider = AutoDisposeProvider<AppDatabase>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef LocalDatabaseRef = AutoDisposeProviderRef<AppDatabase>;
-String _$eventRepositoryHash() => r'dab34e490645947c6460824a8c17e22bfb93c024';
+String _$calendarRepositoryHash() =>
+    r'da1e3aae9559aae907c72024f7b922d847db51b3';
 
-/// See also [eventRepository].
-@ProviderFor(eventRepository)
-final eventRepositoryProvider = AutoDisposeProvider<EventRepository>.internal(
-  eventRepository,
-  name: r'eventRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$eventRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+/// See also [calendarRepository].
+@ProviderFor(calendarRepository)
+final calendarRepositoryProvider =
+    AutoDisposeProvider<CalendarRepository>.internal(
+      calendarRepository,
+      name: r'calendarRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$calendarRepositoryHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-typedef EventRepositoryRef = AutoDisposeProviderRef<EventRepository>;
+typedef CalendarRepositoryRef = AutoDisposeProviderRef<CalendarRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

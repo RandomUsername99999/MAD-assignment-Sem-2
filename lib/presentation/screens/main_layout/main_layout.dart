@@ -10,11 +10,13 @@ import 'package:useful_app/providers/controllers/auth_controller.dart';
 class MainLayout extends ConsumerWidget {
   final Widget child;
   final int currentIndex;
+  final Widget? floatingActionButton;
 
   const MainLayout({
     super.key,
     required this.child,
     required this.currentIndex,
+    this.floatingActionButton,
   });
 
   @override
@@ -125,6 +127,7 @@ class MainLayout extends ConsumerWidget {
           child: child,
         ),
       ),
+      floatingActionButton: floatingActionButton,
       bottomNavigationBar: SafeArea(
         child: MainNavigationBar(
           currentIndex: currentIndex,

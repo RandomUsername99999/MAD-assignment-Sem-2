@@ -53,85 +53,100 @@ class SettingsScreen extends ConsumerWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
-                // 1. FIXED: Changed 'value:' to 'groupValue:'
-                child: RadioGroup<ThemeSetting>(
-                  groupValue: themeState.themeSetting,
-                  onChanged: (ThemeSetting? value) {
-                    if (value != null) {
-                      themeNotifier.updateThemeSetting(value);
-                    }
-                  },
-                  child: Column(
-                    children: [
-                      // Light Mode Option
-                      RadioListTile<ThemeSetting>(
-                        value: ThemeSetting.light,
-                        title: const Text(
-                          'Light Mode',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: const Text('Force clear light visuals'),
-                        secondary: Icon(
-                          Icons.light_mode,
-                          color: themeState.themeSetting == ThemeSetting.light
-                              ? Theme.of(context).colorScheme.primary
-                              : Colors.grey,
-                        ),
+                child: Column(
+                  children: [
+                    // Light Mode Option
+                    RadioListTile<ThemeSetting>(
+                      value: ThemeSetting.light,
+                      groupValue: themeState.themeSetting,
+                      onChanged: (ThemeSetting? value) {
+                        if (value != null) {
+                          themeNotifier.updateThemeSetting(value);
+                        }
+                      },
+                      title: const Text(
+                        'Light Mode',
+                        style: TextStyle(fontWeight: FontWeight.w600),
                       ),
+                      subtitle: const Text('Force clear light visuals'),
+                      secondary: Icon(
+                        Icons.light_mode,
+                        color: themeState.themeSetting == ThemeSetting.light
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.grey,
+                      ),
+                    ),
 
-                      // Dark Mode Option
-                      RadioListTile<ThemeSetting>(
-                        value: ThemeSetting.dark,
-                        title: const Text(
-                          'Dark Mode',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: const Text('Force comfortable dark visuals'),
-                        secondary: Icon(
-                          Icons.dark_mode,
-                          color: themeState.themeSetting == ThemeSetting.dark
-                              ? Theme.of(context).colorScheme.primary
-                              : Colors.grey,
-                        ),
+                    // Dark Mode Option
+                    RadioListTile<ThemeSetting>(
+                      value: ThemeSetting.dark,
+                      groupValue: themeState.themeSetting,
+                      onChanged: (ThemeSetting? value) {
+                        if (value != null) {
+                          themeNotifier.updateThemeSetting(value);
+                        }
+                      },
+                      title: const Text(
+                        'Dark Mode',
+                        style: TextStyle(fontWeight: FontWeight.w600),
                       ),
+                      subtitle: const Text('Force comfortable dark visuals'),
+                      secondary: Icon(
+                        Icons.dark_mode,
+                        color: themeState.themeSetting == ThemeSetting.dark
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.grey,
+                      ),
+                    ),
 
-                      // System Option
-                      RadioListTile<ThemeSetting>(
-                        value: ThemeSetting.device,
-                        title: const Text(
-                          'Device System',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: const Text(
-                          'Follow standard phone system configurations',
-                        ),
-                        secondary: Icon(
-                          Icons.brightness_auto,
-                          color: themeState.themeSetting == ThemeSetting.device
-                              ? Theme.of(context).colorScheme.primary
-                              : Colors.grey,
-                        ),
+                    // Device System Option
+                    RadioListTile<ThemeSetting>(
+                      value: ThemeSetting.device,
+                      groupValue: themeState.themeSetting,
+                      onChanged: (ThemeSetting? value) {
+                        if (value != null) {
+                          themeNotifier.updateThemeSetting(value);
+                        }
+                      },
+                      title: const Text(
+                        'Device System',
+                        style: TextStyle(fontWeight: FontWeight.w600),
                       ),
+                      subtitle: const Text(
+                        'Follow standard phone system configurations',
+                      ),
+                      secondary: Icon(
+                        Icons.brightness_auto,
+                        color: themeState.themeSetting == ThemeSetting.device
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.grey,
+                      ),
+                    ),
 
-                      // Light Sensor Option
-                      RadioListTile<ThemeSetting>(
-                        value: ThemeSetting.auto,
-                        title: const Text(
-                          'Auto (Sensor)',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: const Text(
-                          'Dynamically adjust using ambient light sensor',
-                        ),
-                        secondary: Icon(
-                          Icons.sensors,
-                          color: themeState.themeSetting == ThemeSetting.auto
-                              ? Theme.of(context).colorScheme.primary
-                              : Colors.grey,
-                        ),
+                    // Light Sensor Option
+                    RadioListTile<ThemeSetting>(
+                      value: ThemeSetting.auto,
+                      groupValue: themeState.themeSetting,
+                      onChanged: (ThemeSetting? value) {
+                        if (value != null) {
+                          themeNotifier.updateThemeSetting(value);
+                        }
+                      },
+                      title: const Text(
+                        'Auto (Sensor)',
+                        style: TextStyle(fontWeight: FontWeight.w600),
                       ),
-                    ],
-                  ),
+                      subtitle: const Text(
+                        'Dynamically adjust using ambient light sensor',
+                      ),
+                      secondary: Icon(
+                        Icons.sensors,
+                        color: themeState.themeSetting == ThemeSetting.auto
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.grey,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

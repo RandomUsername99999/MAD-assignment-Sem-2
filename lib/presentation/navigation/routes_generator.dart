@@ -11,7 +11,6 @@ import 'package:useful_app/presentation/screens/timetable/timetable_screen.dart'
 
 class RoutesGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
-    final args = settings.arguments;
 
     switch (settings.name) {
       case '/':

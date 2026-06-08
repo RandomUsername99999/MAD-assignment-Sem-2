@@ -96,16 +96,16 @@ class ThemeController extends _$ThemeController {
       _sensorSubscription = _lightSensor?.lightSensorStream.listen(
         (luxValue) {
           // Double check actual component state immutability
-          if (this.state.themeSetting != ThemeSetting.auto) return;
+          if (state.themeSetting != ThemeSetting.auto) return;
 
           if (luxValue < _darkThreshold &&
-              this.state.themeMode != ThemeMode.dark) {
+              state.themeMode != ThemeMode.dark) {
             state = const ThemeState(
               themeMode: ThemeMode.dark,
               themeSetting: ThemeSetting.auto,
             );
           } else if (luxValue > _lightThreshold &&
-              this.state.themeMode != ThemeMode.light) {
+              state.themeMode != ThemeMode.light) {
             state = const ThemeState(
               themeMode: ThemeMode.light,
               themeSetting: ThemeSetting.auto,
